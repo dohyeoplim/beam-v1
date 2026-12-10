@@ -1,0 +1,70 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerfontthemebeam}[2026/12/10 beam font theme]
+
+\RequirePackage{iftex}
+\usefonttheme{professionalfonts}
+\usefonttheme{serif}
+
+\ifboolexpr{bool{xetex} or bool{luatex}}{%
+  \RequirePackage[semibold, lining]{libertinus}
+}{%
+  \RequirePackage[T1]{fontenc}
+  \RequirePackage[semibold, lining]{libertinus}
+  \RequirePackage{libertinust1math}
+}
+
+\DeclareRobustCommand{\regularseries}{\mdseries}
+\DeclareRobustCommand{\semiboldseries}{\bfseries}
+\DeclareTextFontCommand{\textregular}{\regularseries}
+\DeclareTextFontCommand{\textsemibold}{\semiboldseries}
+
+\newcommand{\beam@setsize}[3]{%
+  \renewcommand{#1}{\@setfontsize#1{#2bp}{#3bp}}%
+}
+\beam@setsize\tiny{16}{24}
+\beam@setsize\scriptsize{18}{26}
+\beam@setsize\footnotesize{24}{34}
+\beam@setsize\small{28}{40}
+\beam@setsize\large{36}{50}
+\beam@setsize\Large{40}{54}
+\beam@setsize\LARGE{56}{68}
+\beam@setsize\huge{64}{76}
+\beam@setsize\Huge{80}{94}
+\renewcommand{\normalsize}{%
+  \@setfontsize\normalsize{32bp}{48bp}%
+  \abovedisplayskip 28bp
+  \belowdisplayskip 28bp
+  \abovedisplayshortskip 20bp
+  \belowdisplayshortskip 20bp
+}
+\setlength{\parskip}{28bp}
+
+\setbeamerfont{alerted text}{series=\semiboldseries}
+\setbeamerfont{title}{size=\huge, series=\semiboldseries}
+\setbeamerfont{subtitle}{size=\fontsize{32bp}{46bp}, series=\regularseries, shape=\itshape}
+\setbeamerfont{author}{size=\footnotesize, series=\regularseries}
+\setbeamerfont{institute}{size=\footnotesize, series=\regularseries}
+\setbeamerfont{date}{size=\footnotesize, series=\regularseries}
+\setbeamerfont{section number}{size=\Large, series=\regularseries}
+\setbeamerfont{section title}{size=\huge, series=\semiboldseries}
+\setbeamerfont{frametitle}{size=\LARGE, series=\semiboldseries}
+\setbeamerfont{section in toc}{size=\large, series=\regularseries}
+\setbeamerfont{subsection in toc}{size=\normalsize, series=\regularseries}
+\setbeamerfont{block title}{size=\normalsize, series=\semiboldseries}
+\setbeamerfont{block title alerted}{size=\normalsize, series=\semiboldseries}
+\setbeamerfont{block title example}{size=\normalsize, series=\semiboldseries}
+\setbeamerfont{block body}{size=\normalsize}
+\setbeamerfont{itemize/enumerate body}{size=\normalsize}
+\setbeamerfont{itemize/enumerate subbody}{size=\normalsize}
+\setbeamerfont{itemize/enumerate subsubbody}{size=\normalsize}
+\setbeamerfont{enumerate item}{series=\regularseries}
+\setbeamerfont{description item}{series=\semiboldseries}
+\setbeamerfont{caption}{size=\small}
+\setbeamerfont{caption name}{shape=\itshape}
+\setbeamerfont{footnote}{size=\footnotesize}
+\setbeamerfont{footline}{size=\footnotesize, series=\regularseries}
+\setbeamerfont{beam@lead}{size=\large, series=\regularseries}
+\setbeamerfont{beam@statement}{size=\Large, series=\regularseries, shape=\itshape}
+\setbeamerfont{beam@standout}{size=\huge, series=\semiboldseries}
+
+\mode<all>

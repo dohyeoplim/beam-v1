@@ -1,0 +1,83 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamercolorthemebeam}[2026/12/10 beam color theme]
+
+\definecolor{beamText}{HTML}{141414}
+\definecolor{beamPaper}{HTML}{FFFFFF}
+\colorlet{beamInk}{beamText}
+\colorlet{beamMuted}{beamText!75!beamPaper}
+\colorlet{beamSubtle}{beamText!60!beamPaper}
+\colorlet{beamStroke}{beamText!15!beamPaper}
+\colorlet{beamInkMuted}{beamPaper!75!beamInk}
+\colorlet{beamInkSubtle}{beamPaper!60!beamInk}
+\colorlet{beamInkStroke}{beamPaper!15!beamInk}
+\colorlet{beamInkSurface}{beamPaper!8!beamInk}
+\definecolor{beamAccent}{HTML}{7A3B2F}
+
+\ifbeam@background@dark
+  \setbeamercolor{normal text}{fg=beamPaper, bg=beamInk}
+  \setbeamercolor{beam@muted}{fg=beamInkMuted}
+  \setbeamercolor{beam@stroke}{fg=beamInkStroke}
+  \setbeamercolor{beam@subtle}{fg=beamInkSubtle}
+  \setbeamercolor{frametitle}{fg=beamPaper, bg=beamInkSurface}
+\else
+  \setbeamercolor{normal text}{fg=beamText, bg=beamPaper}
+  \setbeamercolor{beam@muted}{fg=beamMuted}
+  \setbeamercolor{beam@stroke}{fg=beamStroke}
+  \setbeamercolor{beam@subtle}{fg=beamSubtle}
+  \ifbeam@frametitle@bar
+    \setbeamercolor{frametitle}{fg=beamPaper, bg=beamInk}
+  \else
+    \setbeamercolor{frametitle}{fg=beamText, bg=beamPaper}
+  \fi
+\fi
+
+\setbeamercolor{background canvas}{use=normal text, bg=normal text.bg}
+\setbeamercolor{alerted text}{fg=beamAccent}
+\setbeamercolor{example text}{use=normal text, fg=normal text.fg}
+\setbeamercolor{structure}{use=normal text, fg=normal text.fg}
+
+\setbeamercolor{title}{use=normal text, fg=normal text.fg}
+\setbeamercolor{subtitle}{use=beam@muted, fg=beam@muted.fg}
+\setbeamercolor{author}{use=normal text, fg=normal text.fg}
+\setbeamercolor{institute}{use=beam@muted, fg=beam@muted.fg}
+\setbeamercolor{date}{use=beam@muted, fg=beam@muted.fg}
+
+\ifbeam@sectionpage@dark
+  \setbeamercolor{section page}{fg=beamPaper, bg=beamInk}
+  \setbeamercolor{section page rule}{fg=beamInkStroke}
+\else
+  \setbeamercolor{section page}{use=normal text, fg=normal text.fg, bg=normal text.bg}
+  \setbeamercolor{section page rule}{use=beam@stroke, fg=beam@stroke.fg}
+\fi
+\setbeamercolor{frametitle rule}{use=beam@stroke, fg=beam@stroke.fg}
+\setbeamercolor{section number}{use=beam@muted, fg=beam@muted.fg}
+
+\setbeamercolor{beam@standout}{use=normal text, fg=normal text.fg, bg=normal text.bg}
+\setbeamercolor{beam@statement}{use=normal text, fg=normal text.fg}
+\setbeamercolor{beam@lead}{use=normal text, fg=normal text.fg}
+
+\setbeamercolor{block title}{use=normal text, fg=normal text.fg}
+\setbeamercolor{block title alerted}{use=normal text, fg=normal text.fg}
+\setbeamercolor{block title example}{use=normal text, fg=normal text.fg}
+\setbeamercolor{block body}{use=normal text, bg=normal text.bg}
+
+\setbeamercolor{itemize item}{use=normal text, fg=normal text.fg}
+\setbeamercolor{itemize subitem}{use=beam@muted, fg=beam@muted.fg}
+\setbeamercolor{itemize subsubitem}{use=beam@muted, fg=beam@muted.fg}
+\setbeamercolor{enumerate item}{use=beam@muted, fg=beam@muted.fg}
+\setbeamercolor{enumerate subitem}{use=beam@muted, fg=beam@muted.fg}
+\setbeamercolor{enumerate subsubitem}{use=beam@muted, fg=beam@muted.fg}
+\setbeamercolor{description item}{use=normal text, fg=normal text.fg}
+
+\setbeamercolor{footline}{use=beam@subtle, fg=beam@subtle.fg}
+\setbeamercolor{caption name}{use=beam@muted, fg=beam@muted.fg}
+\setbeamercolor{caption}{use=normal text, fg=normal text.fg}
+\setbeamercolor{footnote mark}{use=beam@muted, fg=beam@muted.fg}
+\setbeamercolor{footnote}{use=beam@muted, fg=beam@muted.fg}
+\setbeamercolor{bibliography item}{use=beam@muted, fg=beam@muted.fg}
+\setbeamercolor{bibliography entry author}{use=normal text, fg=normal text.fg}
+\setbeamercolor{bibliography entry title}{use=normal text, fg=normal text.fg}
+\setbeamercolor{bibliography entry location}{use=beam@muted, fg=beam@muted.fg}
+\setbeamercolor{bibliography entry note}{use=beam@muted, fg=beam@muted.fg}
+
+\mode<all>

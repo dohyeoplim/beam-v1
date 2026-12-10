@@ -1,0 +1,21 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamnotes}[2026/12/10 beam footnotes and bibliography]
+
+\setbeamertemplate{footnote}{%
+  \parindent 0em\noindent\raggedright
+  \hbox to 20bp{\insertfootnotemark\hfil}\insertfootnotetext\par
+  \vskip-\prevdepth\vskip0pt
+}
+\setlength{\footnotesep}{24bp}
+\def\@makefnmark{\hbox{%
+  \usebeamercolor[fg]{footnote mark}%
+  \@tempdima=\fontcharht\font`1\relax
+  \raise\dimexpr0.38\@tempdima\relax\hbox{\fontsize{\fpeval{0.62*\f@size}}{0}\selectfont\@thefnmark}%
+}}
+\renewcommand{\footnoterule}{%
+  \kern-17bp
+  {\usebeamercolor[fg]{beam@stroke}\hrule width 240bp height 1bp}%
+  \kern16bp
+}
+
+\setbeamertemplate{bibliography item}{\insertbiblabel}

@@ -1,0 +1,30 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamlists}[2026/12/10 beam lists]
+
+\newcommand{\beam@flushlabel}[1]{\makebox[\labelwidth][l]{#1}}
+
+\setbeamertemplate{itemize item}{%
+  \beam@flushlabel{\usebeamercolor[fg]{itemize item}\raisebox{\dimexpr0.5ex-3.5bp\relax}{\tikz\fill (0,0) rectangle (10bp,10bp);}}%
+}
+\setbeamertemplate{itemize subitem}{%
+  \beam@flushlabel{\usebeamercolor[fg]{itemize subitem}\raisebox{\dimexpr0.5ex\relax}{\tikz\fill (0,0) rectangle (12bp,2bp);}}%
+}
+\setbeamertemplate{itemize subsubitem}{%
+  \beam@flushlabel{\usebeamercolor[fg]{itemize subsubitem}\raisebox{\dimexpr0.5ex-2bp\relax}{\tikz\fill (3bp,3bp) circle (3bp);}}%
+}
+\setbeamertemplate{enumerate item}{\beam@flushlabel{\insertenumlabel.}}
+\setbeamertemplate{enumerate subitem}{\beam@flushlabel{\insertenumlabel.\insertsubenumlabel}}
+\setbeamertemplate{enumerate subsubitem}{\beam@flushlabel{\insertenumlabel.\insertsubenumlabel.\insertsubsubenumlabel}}
+
+\setbeamertemplate{description item}{\insertdescriptionitem\hspace*{16bp}}
+\patchcmd{\beamer@descriptionitem}{\hfil\hspace\labelsep{\usebeamertemplate**{description item}}}{\hspace\labelsep{\usebeamertemplate**{description item}}\hfil}{}{}
+
+\setlength{\leftmargini}{40bp}
+\setlength{\leftmarginii}{36bp}
+\setlength{\leftmarginiii}{32bp}
+\setlength{\labelsep}{16bp}
+\def\@listi{\leftmargin\leftmargini \labelwidth\dimexpr\leftmargini-\labelsep\relax \topsep 8bp \parsep 0bp \itemsep 24bp \partopsep 0bp}
+\def\@listii{\leftmargin\leftmarginii \labelwidth\dimexpr\leftmarginii-\labelsep\relax \topsep 8bp \parsep 0bp \itemsep 8bp \partopsep 0bp}
+\def\@listiii{\leftmargin\leftmarginiii \labelwidth\dimexpr\leftmarginiii-\labelsep\relax \topsep 8bp \parsep 0bp \itemsep 8bp \partopsep 0bp}
+\let\@listI\@listi
+\@listi

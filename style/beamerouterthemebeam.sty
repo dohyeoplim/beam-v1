@@ -1,0 +1,65 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerouterthemebeam}[2026/12/10 beam outer theme]
+
+\setbeamertemplate{headline}{}
+
+\setbeamersize{text margin left=\beam@margin, text margin right=\beam@margin}
+\beamertemplatenavigationsymbolsempty
+\define@key{beamerframe}{t}[true]{%
+  \beamer@frametopskip=\beam@margin@top\relax
+  \beamer@framebottomskip=0pt plus 1fill\relax
+  \beamer@frametopskipautobreak=\beam@margin@top\relax
+  \beamer@framebottomskipautobreak=0pt plus 1fill\relax
+}
+\define@key{beamerframe}{c}[true]{%
+  \beamer@frametopskip=\dimexpr\beam@frametitle@overlap\relax plus 1fill\relax
+  \beamer@framebottomskip=0pt plus 1fill\relax
+  \beamer@frametopskipautobreak=\dimexpr\beam@frametitle@overlap\relax plus 1fill\relax
+  \beamer@framebottomskipautobreak=0pt plus 1fill\relax
+}
+\beamer@centeredfalse
+\beamer@onlytextwidthtrue
+
+\setbeamertemplate{frametitle continuation}{}
+
+\newlength{\beam@frametitle@baseline}
+
+\ifbeam@frametitle@bar
+  \setbeamertemplate{frametitle}{%
+    \nointerlineskip
+    \usebeamercolor{frametitle}%
+    {\usebeamerfont{frametitle}\global\beam@frametitle@baseline=\dimexpr0.5\beam@frametitle@height-0.5\fontcharht\font`H\relax}%
+    \makebox[\textwidth][l]{\hspace*{-\beam@margin}\begin{tikzpicture}
+      \useasboundingbox (0,0) rectangle (\paperwidth, \beam@frametitle@height);
+      \fill[frametitle.bg] (0,0) rectangle (\paperwidth, \beam@frametitle@height);
+      \node[anchor=base west, inner sep=0pt] at (\beam@margin, \beam@frametitle@baseline) {\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle};
+    \end{tikzpicture}}%
+    \par\nointerlineskip\vskip-0.25em
+  }
+\else
+  \setbeamertemplate{frametitle}{%
+    \nointerlineskip
+    \vbox to \beam@margin@top{}%
+    \par\nointerlineskip
+    \begin{minipage}[t]{\textwidth}\raggedright
+      {\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle\par}%
+      \vskip\dimexpr40bp-\prevdepth\relax
+      {\usebeamercolor[fg]{frametitle rule}\hrule height 1.5bp depth 0pt\relax}%
+    \end{minipage}%
+    \par\nointerlineskip\vskip-0.25em\vskip-\beam@frametitle@overlap
+  }
+\fi
+
+\setbeamertemplate{footline}{%
+  \begin{beamercolorbox}[wd=\paperwidth, ht=\dimexpr\beam@margin/2\relax, dp=\dimexpr\beam@margin/2\relax, leftskip=\beam@margin, rightskip=\beam@margin]{footline}%
+    \usebeamerfont{footline}%
+    \hfill
+    \ifbeam@numbering@total
+      \insertframenumber\hspace{6bp}/\hspace{6bp}\inserttotalframenumber%
+    \else
+      \insertframenumber%
+    \fi
+  \end{beamercolorbox}%
+}
+
+\mode<all>

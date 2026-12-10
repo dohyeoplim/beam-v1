@@ -1,0 +1,126 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerinnerthemebeam}[2026/12/10 beam inner theme]
+
+\newsavebox{\beam@titlebox@top}
+\newsavebox{\beam@titlebox@bottom}
+\newlength{\beam@title@cap}
+\newlength{\beam@title@span}
+\newlength{\beam@title@baseline}
+
+\let\beam@cover@align\raggedright
+\newcommand{\beam@titleblock}{%
+  \hsize=1440bp\beam@cover@align\parskip=0pt
+  {\usebeamerfont{title}\leavevmode\usebeamercolor[fg]{title}\beam@cover@title\par}%
+  \ifx\beam@cover@subtitle\@empty\else
+    \vspace{24bp}%
+    {\usebeamercolor[fg]{subtitle}\usebeamerfont{subtitle}\beam@cover@subtitle\par}%
+  \fi
+}
+
+\newcommand{\beam@measuretitle}{%
+  {\usebeamerfont{title}\global\beam@title@cap=\fontcharht\font`H\relax}%
+  \savebox{\beam@titlebox@top}{\vtop{\beam@titleblock}}%
+  \savebox{\beam@titlebox@bottom}{\vbox{\beam@titleblock}}%
+  \setlength{\beam@title@span}{\dimexpr\ht\beam@titlebox@bottom-\ht\beam@titlebox@top\relax}%
+  \setlength{\beam@title@baseline}{\dimexpr0.5\paperheight+0.5\beam@title@span-0.5\beam@title@cap\relax}%
+}
+
+\newcommand{\beam@closingpage}{%
+  \let\beam@cover@align\centering
+  \beam@measuretitle
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=base, inner sep=0pt] at ([yshift=\beam@title@baseline]current page.south) {\usebox{\beam@titlebox@top}};
+  \end{tikzpicture}%
+}
+
+\newcommand{\beam@coverpage}{%
+  \beam@measuretitle
+  \begin{tikzpicture}[remember picture, overlay]
+    \ifx\inserttitlegraphic\@empty\else
+      \node[anchor=north west, inner sep=0pt] at ([xshift=\beam@margin, yshift=-\beam@margin]current page.north west) {\inserttitlegraphic};
+    \fi
+    \node[anchor=base west, inner sep=0pt] at ([xshift=\beam@margin, yshift=\beam@title@baseline]current page.south west) {\usebox{\beam@titlebox@top}};
+    \node[anchor=base west, inner sep=0pt] at ([xshift=\beam@margin, yshift=\beam@margin]current page.south west) {\vbox{%
+      \hsize=1200bp\raggedright\parskip=0pt
+      \ifx\insertauthor\@empty\else
+        {\usebeamerfont{author}\leavevmode\usebeamercolor[fg]{author}\insertauthor\par}%
+      \fi
+      \ifx\insertinstitute\@empty\else
+        \vspace{4bp}%
+        {\usebeamerfont{institute}\leavevmode\usebeamercolor[fg]{institute}\insertinstitute\par}%
+      \fi
+    }};
+    \ifx\insertdate\@empty\else
+      \node[anchor=base east, inner sep=0pt] at ([xshift=-\beam@margin, yshift=\beam@margin]current page.south east) {%
+        \usebeamercolor[fg]{date}\usebeamerfont{date}\insertdate
+      };
+    \fi
+  \end{tikzpicture}%
+}
+
+\setbeamertemplate{title page}{%
+  \def\beam@cover@title{\inserttitle}%
+  \let\beam@cover@subtitle\insertsubtitle
+  \beam@coverpage
+}
+
+\setbeamertemplate{closing page}{%
+  \beam@closingpage
+}
+
+\def\titlepage{\usebeamertemplate*{title page}}
+\def\maketitle{%
+  \ifbeamer@inframe
+    \titlepage
+  \else
+    \frame[plain,noframenumbering]{\titlepage}%
+  \fi
+}
+
+\newsavebox{\beam@sectionbox@top}
+\newsavebox{\beam@sectionbox@bottom}
+\newlength{\beam@section@cap}
+\newlength{\beam@section@span}
+\newlength{\beam@section@baseline}
+
+\newcommand{\beam@sectionblock}{%
+  \hsize=\dimexpr\paperwidth-2\beam@margin\relax\raggedright\parskip=0pt
+  {\usebeamerfont{section title}\leavevmode\usebeamercolor[fg]{section page}\insertsectionhead\par}%
+  \vspace{48bp}%
+  {\usebeamercolor[fg]{section page rule}\hrule height 1.5bp depth 0pt\relax}%
+}
+
+\setbeamertemplate{section page}{%
+  \usebeamercolor{section page}%
+  {\usebeamerfont{section title}\global\beam@section@cap=\fontcharht\font`H\relax}%
+  \savebox{\beam@sectionbox@top}{\vtop{\beam@sectionblock}}%
+  \savebox{\beam@sectionbox@bottom}{\vbox{\beam@sectionblock}}%
+  \setlength{\beam@section@span}{\dimexpr\ht\beam@sectionbox@bottom+\dp\beam@sectionbox@bottom-\ht\beam@sectionbox@top\relax}%
+  \setlength{\beam@section@baseline}{\dimexpr0.5\paperheight+0.5\beam@section@span-0.5\beam@section@cap\relax}%
+  \begin{tikzpicture}[remember picture, overlay]
+    \fill[section page.bg] (current page.south west) rectangle (current page.north east);
+    \node[anchor=base west, inner sep=0pt] at ([xshift=\beam@margin, yshift=\beam@section@baseline]current page.south west) {\usebox{\beam@sectionbox@top}};
+  \end{tikzpicture}%
+}
+
+\setbeamertemplate{section in toc}{%
+  \leavevmode
+  {\usebeamerfont{section in toc}%
+   {\usebeamercolor[fg]{beam@muted}\makebox[56bp][l]{\inserttocsectionnumber}}%
+   \inserttocsection\par}%
+}
+\setbeamertemplate{subsection in toc}{%
+  \leavevmode\hspace*{56bp}%
+  {\usebeamercolor[fg]{beam@muted}\usebeamerfont{subsection in toc}\inserttocsubsection\par}%
+}
+\setbeamertemplate{section in toc shaded}[default][40]
+\setbeamertemplate{subsection in toc shaded}[default][40]
+\patchcmd{\beamer@sectionintoc}{\vfill}{\vskip24bp}{}{}
+
+\AtBeginSection{%
+  \ifbeamer@inframe\else
+    \frame{\sectionpage}%
+  \fi
+}
+
+\mode<all>

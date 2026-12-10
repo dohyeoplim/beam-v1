@@ -1,0 +1,59 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthemebeam}[2026/12/10 beam theme]
+
+\RequirePackage{etoolbox}
+\RequirePackage{iftex}
+\RequirePackage{tikz}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{skins}
+\RequirePackage{appendixnumberbeamer}
+
+\newif\ifbeam@numbering@total
+\newif\ifbeam@background@dark
+\newif\ifbeam@sectionpage@dark
+\newif\ifbeam@frametitle@bar
+\beam@numbering@totaltrue
+\beam@frametitle@barfalse
+
+\DeclareOptionBeamer{numbering}{%
+  \ifstrequal{#1}{total}{\beam@numbering@totaltrue}{\beam@numbering@totalfalse}%
+}
+\DeclareOptionBeamer{background}{%
+  \ifstrequal{#1}{dark}{\beam@background@darktrue}{\beam@background@darkfalse}%
+}
+\DeclareOptionBeamer{sectionpage}{%
+  \ifstrequal{#1}{dark}{\beam@sectionpage@darktrue}{\beam@sectionpage@darkfalse}%
+}
+\DeclareOptionBeamer{frametitle}{%
+  \ifstrequal{#1}{bar}{\beam@frametitle@bartrue}{\beam@frametitle@barfalse}%
+}
+\ProcessOptionsBeamer
+
+\geometry{papersize={1920bp,1080bp}}
+
+\newlength{\beam@margin}
+\setlength{\beam@margin}{80bp}
+\newlength{\beam@margin@top}
+\setlength{\beam@margin@top}{96bp}
+\newlength{\beam@frametitle@overlap}
+\setlength{\beam@frametitle@overlap}{50bp}
+\newlength{\beam@frametitle@height}
+\setlength{\beam@frametitle@height}{160bp}
+
+\usefonttheme{beam}
+\usecolortheme{beam}
+\useinnertheme{beam}
+\useoutertheme{beam}
+
+\RequirePackage{beamlists}
+\RequirePackage{beamblocks}
+\RequirePackage{beamtables}
+\RequirePackage{beamnotes}
+\RequirePackage{beamcomponents}
+
+\renewcommand{\appendixname}{Appendix}
+\AtBeginEnvironment{beamer@framepauses}{\raggedright}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+
+\mode<all>

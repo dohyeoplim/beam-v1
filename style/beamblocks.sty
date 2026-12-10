@@ -1,0 +1,51 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamblocks}[2026/12/10 beam blocks]
+
+\tcbset{
+  beam@block/.style={
+    enhanced,
+    boxrule=1.5bp,
+    arc=8bp,
+    colframe=beam@stroke.fg,
+    colback=normal text.bg,
+    left=36bp, right=36bp, top=32bp, bottom=32bp,
+    boxsep=0pt,
+    before skip=28bp, after skip=28bp,
+    fonttitle=\usebeamerfont{block title},
+    attach title to upper,
+    after title={\par\vspace{8bp}},
+  }
+}
+
+\newif\ifbeam@afterblock
+\AtBeginEnvironment{beamer@framepauses}{\global\beam@afterblockfalse}
+\newcommand{\beam@blocklead}{%
+  \par
+  \setbox\z@\lastbox
+  \ifvoid\z@
+    \ifdim\lastskip<\z@
+      \vskip-42bp
+    \else\ifdim\lastskip=\z@
+      \ifbeam@afterblock\else
+        \vskip20bp
+      \fi
+    \fi\fi
+  \else
+    \nointerlineskip\box\z@
+  \fi
+}
+\newcommand{\beam@blockend}{\endtcolorbox\global\beam@afterblocktrue}
+\newcommand{\beam@blockbegin}[1]{%
+  \beam@blocklead
+  \usebeamercolor{beam@stroke}\usebeamercolor{normal text}\usebeamercolor{#1}%
+  \tcolorbox[beam@block, coltext=normal text.fg,
+    title={\ifx\insertblocktitle\@empty\else{\color{#1.fg}\usebeamerfont{#1}\insertblocktitle}\fi},
+    after title={\ifx\insertblocktitle\@empty\else\par\vspace{8bp}\fi}]%
+  \usebeamerfont{block body}\raggedright
+}
+\setbeamertemplate{block begin}{\beam@blockbegin{block title}}
+\setbeamertemplate{block end}{\beam@blockend}
+\setbeamertemplate{block alerted begin}{\beam@blockbegin{block title alerted}}
+\setbeamertemplate{block alerted end}{\beam@blockend}
+\setbeamertemplate{block example begin}{\beam@blockbegin{block title example}}
+\setbeamertemplate{block example end}{\beam@blockend}

@@ -1,0 +1,171 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme[frametitle=plain, numbering=total, sectionpage=light, background=light]{beam}
+
+\usepackage{booktabs}
+
+\title{beam}
+\subtitle{My Beamer theme for academic talks}
+\author{Dohyeop Lim}
+\institute{Dept. of Applied Artificial Intelligence, Seoul National University of Science and Technology}
+\date{December 10, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Text}
+
+\begin{frame}{Paragraphs}
+  \begin{beamlead}
+    A lead paragraph states the point of the slide in one or two sentences.
+  \end{beamlead}
+
+  Body text follows at a smaller size. Use \emph{italics} for terms, \textbf{bold} for key words, \alert{alert} for the one thing the audience should remember, and \texttt{monospace} for code.
+\end{frame}
+
+\begin{frame}{Lists}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{itemize}
+        \item First point
+        \begin{itemize}
+          \item Supporting detail
+          \item Another detail
+        \end{itemize}
+        \item Second point
+        \item Third point
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{enumerate}
+        \item Define the problem
+        \item Design the method
+        \item Run the experiments
+      \end{enumerate}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Definitions}
+  \begin{description}[Evaluation]
+    \item[Data] 12,000 chest X-rays, 400 of them labeled
+    \item[Model] ResNet-50, pretrained for 200 epochs
+    \item[Evaluation] Mean AUROC over 5-fold cross-validation
+  \end{description}
+\end{frame}
+
+\begin{frame}{Footnotes}
+  Contrastive pretraining learns representations without labels.\footnote{Chen et al., A Simple Framework for Contrastive Learning of Visual Representations, ICML 2020.}
+  Masked image modeling is a common alternative.\footnote{He et al., Masked Autoencoders Are Scalable Vision Learners, CVPR 2022.}
+\end{frame}
+
+\section{Content}
+
+\begin{frame}{Blocks}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Definition}
+        A representation is useful if a linear classifier trained on it performs well.
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Assumption}
+        Two augmented views of one image share the same label.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Equations}
+  Positive pairs are two views of the same image; negatives are the other images in the batch.
+  \begin{equation*}
+    \mathcal{L} = -\frac{1}{N}\sum_{i=1}^{N} \log \frac{\exp(\mathrm{sim}(z_i, z_i^{+})/\tau)}{\sum_{j \neq i} \exp(\mathrm{sim}(z_i, z_j)/\tau)}
+  \end{equation*}
+  The temperature $\tau$ controls how sharply the loss separates pairs.
+\end{frame}
+
+\begin{frame}[c]{Table}
+  \centering
+  \begin{tabular}{lrrr}
+    \toprule
+    Pretraining & 25 labels & 50 labels & 400 labels \\
+    \midrule
+    None & 0.712 & 0.748 & 0.861 \\
+    ImageNet & 0.754 & 0.789 & 0.874 \\
+    Self-supervised & \beamhighlight{0.801} & \beamhighlight{0.823} & \beamhighlight{0.882} \\
+    \bottomrule
+  \end{tabular}
+
+  \beamcaption{Table 1. AUROC by number of labeled images}
+\end{frame}
+
+\begin{frame}[c]{Figure}
+  \centering
+  \includegraphics[height=0.55\textheight]{example-image-a}
+
+  \beamcaption{Figure 1. Centered figure with caption}
+\end{frame}
+
+\begin{frame}{Text and figure}
+  \begin{columns}[T]
+    \begin{column}{0.44\textwidth}
+      \begin{itemize}
+        \item Text on the left
+        \item Figure on the right
+        \item Columns align to the text margins
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \includegraphics[width=\linewidth]{example-image-b}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\section{Reference}
+
+\begin{frame}{Theme options}
+  \begin{description}[sectionpage]
+    \item[frametitle] \texttt{plain} or \texttt{bar}
+    \item[numbering] \texttt{total} or \texttt{simple}
+    \item[sectionpage] \texttt{light} or \texttt{dark}
+    \item[background] \texttt{light} or \texttt{dark}
+  \end{description}
+\end{frame}
+
+\begin{frame}{Commands}
+  \begin{description}[\textbackslash beamhighlight]
+    \item[beamlead] Lead paragraph environment
+    \item[beamstatement] Single-statement environment
+    \item[\textbackslash beamhighlight] Accent emphasis, also in tables
+    \item[\textbackslash beamcaption] Caption under a table or figure
+    \item[\textbackslash beamclosing] Closing page with the talk title, centered
+    \item[{[c]}] Frame option that centers content vertically
+  \end{description}
+\end{frame}
+
+\begin{frame}
+  \begin{beamstatement}
+    A statement slide holds one sentence and nothing else.
+  \end{beamstatement}
+\end{frame}
+
+\begin{frame}{References}
+  \begin{thebibliography}{9}
+    \bibitem{chen2020} T. Chen, S. Kornblith, M. Norouzi, G. Hinton. A Simple Framework for Contrastive Learning of Visual Representations. ICML, 2020.
+    \bibitem{he2022} K. He, X. Chen, S. Xie, Y. Li, P. Doll\'ar, R. Girshick. Masked Autoencoders Are Scalable Vision Learners. CVPR, 2022.
+  \end{thebibliography}
+\end{frame}
+
+\beamclosing
+
+\appendix
+
+\begin{frame}{Appendix}
+  Slides after \texttt{\textbackslash appendix} are not counted in the total page number.
+\end{frame}
+
+\end{document}

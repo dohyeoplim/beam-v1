@@ -1,0 +1,18 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamtables}[2026/12/10 beam tables and captions]
+
+\setlength{\tabcolsep}{24bp}
+\setlength{\arrayrulewidth}{1bp}
+\renewcommand{\arraystretch}{0.9}
+\AtBeginDocument{%
+  \@ifpackageloaded{booktabs}{%
+    \setlength{\heavyrulewidth}{1.5bp}%
+    \setlength{\lightrulewidth}{1bp}%
+    \setlength{\cmidrulewidth}{1bp}%
+    \setlength{\aboverulesep}{6bp}%
+    \setlength{\belowrulesep}{9bp}%
+  }{}%
+}
+
+\setbeamertemplate{caption label separator}{\quad}
+\setbeamertemplate{caption}[numbered]

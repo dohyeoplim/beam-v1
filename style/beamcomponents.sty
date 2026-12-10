@@ -1,0 +1,40 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamcomponents}[2026/12/10 beam components]
+
+\newcommand{\beam@standout@frame}{%
+  \setbeamercolor{background canvas}{use=beam@standout, bg=beam@standout.bg}%
+  \setbeamercolor{normal text}{use=beam@standout, fg=beam@standout.fg}%
+  \setbeamertemplate{frametitle}{}%
+  \setbeamertemplate{footline}{}%
+  \setbeamertemplate{headline}{}%
+  \raggedright\usebeamerfont{beam@standout}\usebeamercolor[fg]{beam@standout}%
+}
+\define@key{beamerframe}{standout}[true]{%
+  \setkeys{beamerframe}{c,noframenumbering}%
+  \beam@standout@frame
+}
+
+\newenvironment{beamlead}{%
+  \par\usebeamerfont{beam@lead}\usebeamercolor[fg]{beam@lead}%
+}{%
+  \par
+}
+
+\newenvironment{beamstatement}{%
+  \par\vspace{32bp}%
+  \begin{minipage}{0.75\textwidth}\raggedright
+  \usebeamerfont{beam@statement}\usebeamercolor[fg]{beam@statement}%
+}{%
+  \end{minipage}\par\vspace{32bp}%
+}
+
+\newcommand{\beamhighlight}[1]{{\usebeamercolor[fg]{alerted text}\semiboldseries #1}}
+\newcommand{\beamcaption}[1]{{\usebeamerfont{caption}\usebeamercolor[fg]{caption}#1\par}}
+
+\newcommand{\beamclosing}{%
+  \begingroup
+  \def\beam@cover@title{\inserttitle}%
+  \let\beam@cover@subtitle\insertsubtitle
+  \frame[plain,noframenumbering]{\usebeamertemplate*{closing page}}%
+  \endgroup
+}
